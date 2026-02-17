@@ -1,4 +1,4 @@
-# Use Case Tamplates:
+# Use Case Templates:
 
 UC #1: Request Contact Disclosure (Double Opt-in)
 * Description: An Employer requests to view a private phone number in the Directory.
