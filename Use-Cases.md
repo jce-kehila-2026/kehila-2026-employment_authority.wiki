@@ -1,48 +1,64 @@
 # Use Case Templates:
 
-UC #1: Request Contact Disclosure (Double Opt-in)
-* Description: An Employer requests to view a private phone number in the Directory.
-* Actors: Employer (Requester), Coordinator & Target Employer (Approvers).
-* Main Flow:
-   1. User searches for a contact in the Directory.
-   2. User clicks "Request Private Phone Number".
-   3. System notifies the relevant Coordinator and the owner of the number.
-   4. Both parties provide approval via the portal.
-   5. System reveals the number to the requester.
+UC1 – Upload Event-
+Primary Actor: Coordinator
+Precondition: User has valid Permission
 
-UC #2: Create/Update Annual Event
-* Description: A Coordinator adds a new event (job fair, workshop) to the calendar.
-* Actors: Coordinator, Manager.
-* Main Flow:
-   1. User navigates to "Manage Events".
-   2. User fills in mandatory fields: Name, Location, Time, Description.
-   3. User uploads a logo for the event.
-   4. System publishes the event to the Employer's view.
+_Main Flow_
 
-UC #3: Content Bot Moderation
-* Description: Admin approves an article scraped by the bot or submitted by an employer.
-* Actors: Manager (Admin).
-* Main Flow:
-   1. Admin logs into the "Pending Content" dashboard.
-   2. Admin reviews the article headline and source.
-   3. Admin clicks "Approve for Publication".
-   4. The content bot displays the article on the Guest/Employer home page.
+* Coordinator selects “Upload Event”.
+* System displays event form.
+* Coordinator enters event details (title, date, location, description, contact).
+* Coordinator submits the form.
+* System validates input.
+* System saves event in the data store.
 
-UC #4: Manage Access Whitelist
-* Description: Manager adds a new authorized email to the system.
-* Actors: Manager.
-* Main Flow:
-   1. Admin enters the "Whitelist Management" section.
-   2. Admin adds a new email address and assigns a Role (Employer/Coordinator).
-   3. System triggers an invitation email with a temporary password link.
+Post Condition:
+Event is successfully stored and available according to system rules.
 
-UC #5: Generate Monthly Statistics Report
-* Description: The Manager generates a report on center activity.
-* Actors: Manager.
-* Main Flow:
-   1. Admin selects "Generate Reports".
-   2. Admin chooses the date range (e.g., last 30 days).
-   3. System compiles data on event registration and directory views.
-   4. System exports a PDF/Excel file for the Manager.
+Exceptions:
 
-![תמונה1](https://github.com/user-attachments/assets/dd366002-6e25-41d4-93d8-4d710a3fb31b)
+E1: Missing or invalid fields → System displays error message.
+
+E2: Permission not granted → Access denied.
+
+UC2 - Publish Article-
+Primary Actor: Manager
+Precondition: User has valid Permission
+
+_Main Flow_
+
+* Manager selects “Publish Article”.
+* System displays content editor.
+* Manager enters article details.
+* System validates input.
+* System stores article.
+
+Post Condition:
+Article becomes available to intended users.
+
+Exceptions:
+
+E1: Missing required fields → Error message.
+
+E2: Unauthorized access → Operation denied.
+
+UC3 – Manage Event-
+Primary Actor: Coordinator / Manager
+Precondition: User has valid Permission
+
+_Main Flow_
+
+* User selects existing event.
+* User edits details.
+* System validates changes.
+* System updates event data.
+
+Post Condition:
+Updated event is saved.
+
+Exceptions:
+
+E1: Invalid input → Error message.
+
+E2: No permission → Access denied.
