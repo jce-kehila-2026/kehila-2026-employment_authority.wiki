@@ -16,7 +16,7 @@ Probability: Low
 Impact: High
 Mitigation: Implement a role-based access control (RBAC) model and validate it through dedicated test cases.
 
-R4 – Usability Challenges
+4. _Usability Challenges_
 
 Probability: Medium
 Impact: Medium
