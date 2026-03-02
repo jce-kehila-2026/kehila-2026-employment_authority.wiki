@@ -5,7 +5,7 @@ Team members names:
 - Linor Berrih
 - Yona Athlan
 
-Project Overview
+_Project Overview:_
 
 This project presents the design of a web-based information system for the Jerusalem Employment Authority, operating under the Jerusalem Municipality.
 
@@ -13,13 +13,9 @@ The system aims to centralize employment event management, improve coordination 
 
 The project includes:
 
-Functional and Non-Functional Requirements
-
-Risk Assessment
-
-Use Case Specifications
-
-UML Use Case Diagram
-
-System Scope Definition
+* Functional and Non-Functional Requirements
+* Risk Assessment
+* Use Case Specifications
+* UML Use Case Diagram
+* System Scope Definition
 
