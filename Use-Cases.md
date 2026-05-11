@@ -1,64 +1,137 @@
-# Use Case Templates:
+## UC1 – Upload Event
 
-UC1 – Upload Event-
-Primary Actor: Coordinator
-Precondition: User has valid Permission
+### Primary Actor: Coordinator / Admin
+Precondition: User is authenticated and ```userRole``` matches 'coordinator' or 'admin' in ```AuthContext```.
 
-_Main Flow_
+_Main Flow:_
 
-* Coordinator selects “Upload Event”.
-* System displays event form.
-* Coordinator enters event details (title, date, location, description, contact).
-* Coordinator submits the form.
-* System validates input.
-* System saves event in the data store.
+* Actor navigates to the Dashboard Page.
+* System (via ```AuthContext```) validates that ```isAdmin``` or ```isCoordinator``` is true.
+* Actor selects "Upload Event".
+* System renders the ```EventForm``` Component.
+* Actor enters details (title, date, location, description, image URL).
+* Actor submits the form.
+* System triggers ```eventService.createEvent(details, currentUser.uid)```.
+* Service Layer validates the input and communicates with Firestore.
+* System updates the global Event State.
 
-Post Condition:
-Event is successfully stored and available according to system rules.
+_Post Condition:_
+* Event is stored in Firestore and automatically appears in the EventsPage carousel/calendar.
 
-Exceptions:
+## UC2 – Publish Article
 
-E1: Missing or invalid fields → System displays error message.
+### Primary Actor: Manager (Admin)
+Precondition: User is authenticated with ```isAdmin``` privileges.
 
-E2: Permission not granted → Access denied.
+_Main Flow:_
 
-UC2 - Publish Article-
-Primary Actor: Manager
-Precondition: User has valid Permission
+* Admin navigates to the Content Management section in the Dashboard.
+* System checks permissions via ```useAuth``` hook.
+* Admin enters article details (title, source, content, image).
+* Admin submits the article.
+* System calls ```articleService.publishArticle(data)```.
+* Service Layer performs a write operation to the articles collection in Firestore.
+* System triggers a UI notification of success.
 
-_Main Flow_
+_Post Condition:_
+* The article is persisted in the database and is immediately available for retrieval by the Landing Page's data stream
 
-* Manager selects “Publish Article”.
-* System displays content editor.
-* Manager enters article details.
-* System validates input.
-* System stores article.
+## UC3 – Manage Event (Update/Delete)
 
-Post Condition:
-Article becomes available to intended users.
+### Primary Actor: Coordinator / Admin
+Precondition: User has valid permission and the event exists in Firestore.
 
-Exceptions:
+_Main Flow:_
 
-E1: Missing required fields → Error message.
+* Actor selects an existing event from the Dashboard Event List.
+* System fetches the current data via ```eventService.getEventById()```.
+* Actor modifies fields in the ```EventForm```.
+* Actor submits the update.
+* System calls ```eventService.updateEvent(id, newData)```.
+* Firestore Security Rules validate that the Actor has the right to modify this specific entry.
+* System refreshes the local state to reflect changes.
 
-E2: Unauthorized access → Operation denied.
+## UC4 – Request Access (Double Opt-in)
 
-UC3 – Manage Event-
-Primary Actor: Coordinator / Manager
-Precondition: User has valid Permission
+### Primary Actor: Coordinator
 
-_Main Flow_
+_Main Flow:_
 
-* User selects existing event.
-* User edits details.
-* System validates changes.
-* System updates event data.
+* Coordinator views Employer profile (Private info hidden).
+* Coordinator clicks "Request Access".
+* System calls ```privacyService.requestContactAccess(targetUid)```.
+* System creates a document in access_requests with status 'pending'.
+* Target Employer receives notification (via ```logic/Cloud``` Function).
 
-Post Condition:
-Updated event is saved.
+## UC5 – Register for Event
 
-Exceptions:
+### Primary Actor: Employer
+Precondition: User is authenticated and ```userRole``` matches 'employer'.
 
-E1: Invalid input → Error message.
+_Main Flow:_
 
-E2: No permission → Access denied.
+* Employer navigates to the Events Page.
+* System (via ```AuthContext```) identifies the user as an Employer and enables the "Register Now" button in the ```EventsCarousel```.
+* Employer selects a specific event.
+* Employer clicks "Register Now".
+* System triggers ```eventService.registerToEvent(eventId, currentUser.uid)```.
+* Service Layer checks for duplicates (if the user is already registered).
+* System creates a record in the registrations sub-collection (or a global collection) in Firestore.
+* System displays a success message/confirmation.
+
+_Post Condition:_
+* A relationship is established in the database between the ```uid``` of the Employer and the ```eventId```. The Employer is now on the "Participants List".
+
+_Exceptions:_
+
+* E1: Already Registered -> System informs the user they are already on the list.
+* E2: Event Full -> System displays "Sold Out" and disables registration.
+
+## UC6 – Approve/Reject Access Request (The "Double" in Double Opt-in)
+
+### Primary Actor: Employer
+Precondition: A Coordinator has initiated a request (UC4).
+
+_Main Flow:_
+
+* Employer logs into their Dashboard.
+* System displays a notification/list of "Pending Access Requests" via ```privacyService.getPendingRequests(currentUser.uid)```.
+* Employer reviews the Coordinator's details and the requested information.
+* Employer selects "Approve" or "Reject".
+* System updates the document in the access_requests collection with the new status and a resolvedAt timestamp.
+* If approved, the System adds the Coordinator's ```uid``` to the ```approvedViewers``` array in the Employer's private_info sub-collection.
+
+_Post Condition:_
+* The Coordinator can now view the sensitive contact details.
+
+## UC7 – Create/Edit Employer Contact (Contact Management)
+
+### Primary Actor: Coordinator
+Precondition: User has 'coordinator' permissions.
+
+_Main Flow:_
+
+* Coordinator navigates to "Employer Directory".
+* Coordinator selects "Add New Contact".
+* Coordinator enters details: Employer Name, Industry, Main Office Phone, and Category (e.g., Tech, Retail).
+* System validates that the employer doesn't already exist.
+* System saves the contact in Firestore and assigns ````assignedCoordinatorId: currentUser.uid```.
+
+_Post Condition:_
+* A new Contact entity is created, linked to the Coordinator who manages it.
+
+## UC8 – Review & Approve Scraped Content
+
+### Primary Actor: Manager (Admin)
+Precondition: The content-scraper-bot has identified new articles and saved them as 'drafts'.
+
+_Main Flow:_
+
+* Manager enters the "Scraper Inbox" in the Dashboard.
+* System displays a list of articles found by the bot with status 'pending_review'.
+* Manager reviews the content, edits if necessary (fixes typos, changes images).
+* Manager selects "Approve & Publish".
+* System triggers ```articleService.publishArticle(data)``` (reusing logic from UC2).
+
+_Post Condition:_
+* Scraped content is officially published to the Landing Page.
