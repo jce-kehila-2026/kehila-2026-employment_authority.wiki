@@ -1,4 +1,4 @@
-## UC1 – Upload Event
+## UC1 – Upload Event | Completed ✅
 
 ### Primary Actor: Coordinator / Admin
 Precondition: User is authenticated and ```userRole``` matches 'coordinator' or 'admin' in ```AuthContext```.
@@ -18,7 +18,7 @@ _Main Flow:_
 _Post Condition:_
 * Event is stored in Firestore and automatically appears in the EventsPage carousel/calendar.
 
-## UC2 – Publish Article
+## UC2 – Publish Article | Completed ✅
 
 ### Primary Actor: Manager (Admin)
 Precondition: User is authenticated with ```isAdmin``` privileges.
@@ -36,7 +36,7 @@ _Main Flow:_
 _Post Condition:_
 * The article is persisted in the database and is immediately available for retrieval by the Landing Page's data stream
 
-## UC3 – Manage Event (Update/Delete)
+## UC3 – Manage Event (Update/Delete) | Completed ✅
 
 ### Primary Actor: Coordinator / Admin
 Precondition: User has valid permission and the event exists in Firestore.
@@ -51,7 +51,7 @@ _Main Flow:_
 * Firestore Security Rules validate that the Actor has the right to modify this specific entry.
 * System refreshes the local state to reflect changes.
 
-## UC4 – Request Access (Double Opt-in)
+## UC4 – Request Access (Double Opt-in) | Completed ✅
 
 ### Primary Actor: Coordinator
 
