@@ -63,7 +63,7 @@ _Main Flow:_
 * System creates a document in access_requests with status 'pending'.
 * Target Employer receives notification (via ```logic/Cloud``` Function).
 
-## UC5 – Register for Event
+## UC5 – Register for Event ✅
 
 ### Primary Actor: Employer
 Precondition: User is authenticated and ```userRole``` matches 'employer'.
