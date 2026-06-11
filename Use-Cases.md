@@ -87,7 +87,7 @@ _Exceptions:_
 * E1: Already Registered -> System informs the user they are already on the list.
 * E2: Event Full -> System displays "Sold Out" and disables registration.
 
-## UC6 – Approve/Reject Access Request (The "Double" in Double Opt-in)
+## UC6 – Approve/Reject Access Request (The "Double" in Double Opt-in) ✅
 
 ### Primary Actor: Employer
 Precondition: A Coordinator has initiated a request (UC4).
