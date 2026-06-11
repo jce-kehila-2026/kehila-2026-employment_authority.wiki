@@ -87,22 +87,50 @@ _Exceptions:_
 * E1: Already Registered -> System informs the user they are already on the list.
 * E2: Event Full -> System displays "Sold Out" and disables registration.
 
-## UC6 – Approve/Reject Access Request (The "Double" in Double Opt-in) ✅
+# UC6 – Approve/Reject Access Request ✅
 
-### Primary Actor: Employer
-Precondition: A Coordinator has initiated a request (UC4).
+### Primary Actor:
 
-_Main Flow:_
+Employer
 
-* Employer logs into their Dashboard.
-* System displays a notification/list of "Pending Access Requests" via ```privacyService.getPendingRequests(currentUser.uid)```.
-* Employer reviews the Coordinator's details and the requested information.
-* Employer selects "Approve" or "Reject".
-* System updates the document in the access_requests collection with the new status and a resolvedAt timestamp.
-* If approved, the System adds the Coordinator's ```uid``` to the ```approvedViewers``` array in the Employer's private_info sub-collection.
+### Precondition:
 
-_Post Condition:_
-* The Coordinator can now view the sensitive contact details.
+A Coordinator has initiated an access request (UC4).
+
+### Main Flow:
+
+* Employer logs into the system.
+
+* System displays pending access requests.
+
+* Employer reviews the Coordinator details.
+
+* Employer selects **Approve** or **Reject**.
+
+* System updates the request status.
+
+* If the Employer is **not assigned** to a Coordinator:
+
+  * Approval immediately grants access to the requesting Coordinator.
+
+* If the Employer **is assigned** to a Coordinator:
+
+  * Employer approval is recorded.
+  * Assigned Coordinator receives a pending approval request.
+  * Assigned Coordinator selects **Approve** or **Reject**.
+  * If approved, access is granted.
+
+### Post Condition:
+
+* Approved request → Coordinator can view private contact details.
+* Rejected request → Coordinator cannot view private contact details.
+
+### Exceptions:
+
+* E1: Duplicate request already exists.
+* E2: Employer rejects the request.
+* E3: Assigned Coordinator rejects the request.
+* E4: User lacks required permissions.
 
 ## UC7 – Create/Edit Employer Contact (Contact Management)
 
