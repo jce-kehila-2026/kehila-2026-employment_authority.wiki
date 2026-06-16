@@ -132,7 +132,7 @@ A Coordinator has initiated an access request (UC4).
 * E3: Assigned Coordinator rejects the request.
 * E4: User lacks required permissions.
 
-## UC7 – Create/Edit Employer Contact (Contact Management)
+## UC7 – Create/Edit Employer Contact (Contact Management)✅
 
 ### Primary Actor: Coordinator
 Precondition: User has 'coordinator' permissions.
